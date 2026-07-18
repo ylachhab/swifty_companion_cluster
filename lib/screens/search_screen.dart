@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:swifty_companion_cluster/models/user.dart';
+import 'package:swifty_companion_cluster/screens/profile_screen.dart';
+import 'package:swifty_companion_cluster/services/api_service.dart';
 
 class SearchExample extends StatefulWidget {
   const SearchExample({super.key});
@@ -9,27 +12,23 @@ class SearchExample extends StatefulWidget {
 
 class _SearchExampleState extends State<SearchExample> {
   final TextEditingController _searchController = TextEditingController();
+  User? userData;
 
-  String searchQuery = "";
-
-  final List<String> users = [
-    "Alice",
-    "Bob",
-    "Charlie",
-    "David",
-    "Emma",
-    "John",
-    "Michael",
-    "Sarah",
-  ];
+  bool isValideLogin(String login) {
+    final validLogin = RegExp(r'^[a-zA-Z0-9_-]+$');
+    return validLogin.hasMatch(login);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final filteredUsers = users.where((user) {
-      return user.toLowerCase().contains(searchQuery.toLowerCase());
-    }).toList();
-
     return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Search Page',
+          style: TextStyle(color: Colors.black),
+        ),
+        // backgroundColor: Color(0xFF292D39),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -43,7 +42,11 @@ class _SearchExampleState extends State<SearchExample> {
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.arrow_forward),
                   onPressed: () {
-                    print(_searchController.text);
+                    // final login = _searchController.text.trim();
+                    // if (login.isNotEmpty) {
+                    //   fetchUser(login)
+                    //       .then((data) => setState(() => userData = data));
+                    // }
                   },
                 ),
                 border: OutlineInputBorder(
@@ -52,21 +55,39 @@ class _SearchExampleState extends State<SearchExample> {
               ),
               onChanged: (value) {
                 setState(() {
-                  searchQuery = value;
+                  userData = null; // Clear previous user data when typing
                 });
               },
+              onSubmitted: (login) async {
+                if (login.trim().isEmpty) return;
+                if (!isValideLogin(login)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Invalid login format'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                  return;
+                }
+                final token = await getValidToken();
+                final data = await fetchUser(login, token);
+                if (data == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('User not found'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                  return;
+                }
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ProfileScreen(user: data),
+                  ),
+                );
+              },
             ),
-            // const SizedBox(height: 15),
-            // Expanded(
-            //   child: ListView.builder(
-            //     itemCount: filteredUsers.length,
-            //     itemBuilder: (context, index) {
-            //       return ListTile(
-            //         title: Text(filteredUsers[index]),
-            //       );
-            //     },
-            //   ),
-            // ),
           ],
         ),
       ),
