@@ -27,6 +27,11 @@ class _SearchExampleState extends State<SearchExample> {
           'Search Page',
           style: TextStyle(color: Colors.black),
         ),
+        // title: Image.asset(
+        //   'assets/images/logo.png',
+        //   fit: BoxFit.contain,
+        //   height: 50,
+        // ),
         // backgroundColor: Color(0xFF292D39),
       ),
       body: Padding(
