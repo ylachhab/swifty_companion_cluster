@@ -1,7 +1,3 @@
-import 'package:swifty_companion_cluster/models/project_result.dart';
-import 'package:swifty_companion_cluster/models/skill.dart';
-import 'package:swifty_companion_cluster/models/project_result.dart';
-
 class User {
   String login;
   String fullName;
@@ -30,10 +26,11 @@ class User {
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
-    final cursusList = json['cursus_users'] as List?;
-    final lastCursus = (cursusList != null && cursusList.isNotEmpty)
-        ? cursusList.last
-        : null;
+    final List<dynamic> cursusList = json['cursus_users'];
+    final lastCursus = cursusList.firstWhere(
+      (cursus) => cursus['cursus_id'] == 21,
+      orElse: () => cursusList.isNotEmpty ? cursusList[0] : {},
+    );
 
     return User(
       login: json['login'] ?? '',
@@ -44,20 +41,9 @@ class User {
       location: json['location'],
       wallet: json['wallet'] ?? 0,
       correctionPoints: json['correction_point'] ?? 0,
-      level: lastCursus != null
-          ? (lastCursus['level'] as num).toDouble()
-          : 0.0,
+      level: lastCursus != null ? (lastCursus['level'] as num).toDouble() : 0.0,
       skills: lastCursus['skills'] ?? [],
       projects: json['projects_users'] ?? [],
-      // skills: lastCursus != null && lastCursus['skills'] != null
-      //     ? (lastCursus['skills'] as List)
-      //         .map<Skill>((skill) => Skill.fromJson(skill))
-      //         .toList()
-      //     : [],
-      // projects: (json['projects_users'] as List?)
-      //         ?.map<ProjectResult>((p) => ProjectResult.fromJson(p))
-      //         .toList() ??
-      //     [],
     );
   }
 }

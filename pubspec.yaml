@@ -32,9 +32,10 @@ dependencies:
     sdk: flutter
 
   http: ^1.2.0              # API requests
-  flutter_dotenv: ^5.1.0    # load .env for UID/Secret
-  flutter_secure_storage: ^9.0.0  # cache token securely
+  flutter_dotenv: ^6.0.1    # load .env for UID/Secret
+  flutter_secure_storage: ^10.3.1  # cache token securely
   cached_network_image: ^3.3.0    # profile pictures
+  google_fonts: ^6.3.1
 
 
   # The following adds the Cupertino Icons font to your application.
@@ -50,7 +51,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^3.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -68,6 +69,7 @@ flutter:
   assets:
     - .env
     - assets/images/logo.png
+    - assets/images/42_Logo.svg.webp
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

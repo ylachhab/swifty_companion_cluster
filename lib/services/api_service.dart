@@ -22,6 +22,7 @@ Future<String> getValidToken() async {
 }
 
 Future<String> fetchNewToken() async {
+  print('Requesting new token...');
   final response = await http.post(
     Uri.parse('https://api.intra.42.fr/oauth/token'),
     headers: {'Content-Type': 'application/x-www-form-urlencoded'},
