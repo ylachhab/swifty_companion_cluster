@@ -118,7 +118,6 @@ class ProfileScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          // Dynamic Location / Status Badge
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -141,12 +140,16 @@ class ProfileScreen extends StatelessWidget {
                                   size: 13,
                                 ),
                                 const SizedBox(width: 6),
-                                Text(
-                                  isOnline ? 'Online' : 'Unavailable',
-                                  style: GoogleFonts.inter(
-                                    color: statusColor,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
+                                Flexible(
+                                  child: Text(
+                                    isOnline ? 'Online' : 'Unavailable',
+                                    style: GoogleFonts.inter(
+                                      color: statusColor,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                               ],
@@ -347,12 +350,18 @@ class ProfileScreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    Text(
-                      '$percentage%',
-                      style: GoogleFonts.inter(
-                        color: barColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
+                    const SizedBox(width: 8),                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          'lvl ${rawLevel.toStringAsFixed(2)}  •  $percentage%',
+                          style: GoogleFonts.inter(
+                            color: const Color(0xFF94A3B8),
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -408,7 +417,6 @@ class ProfileScreen extends StatelessWidget {
             ? (project['final_mark'] as num).toInt()
             : null;
 
-        // Determine badge status text, colors, and leading icon
         Color badgeColor;
         Color badgeBg;
         IconData statusIcon;
@@ -416,81 +424,91 @@ class ProfileScreen extends StatelessWidget {
 
         if (isValidated == true) {
           badgeText = 'Passed';
-          badgeColor = const Color(0xFF34D399); // Emerald green
+          badgeColor = const Color(0xFF34D399);
           badgeBg = const Color(0xFF059669).withOpacity(0.18);
           statusIcon = Icons.check_circle_outline_rounded;
         } else if (isValidated == false) {
           badgeText = 'Failed';
-          badgeColor = const Color(0xFFF87171); // Soft red
+          badgeColor = const Color(0xFFF87171);
           badgeBg = const Color(0xFFDC2626).withOpacity(0.18);
           statusIcon = Icons.highlight_off_rounded;
         } else {
           badgeText = status.isNotEmpty ? status : 'In Progress';
-          badgeColor = const Color(0xFFF59E0B); // Amber
+          badgeColor = const Color(0xFFF59E0B);
           badgeBg = const Color(0xFFD97706).withOpacity(0.18);
           statusIcon = Icons.hourglass_empty_rounded;
         }
 
         return Container(
           margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
             color: const Color(0xFF1E293B),
-            borderRadius:
-                BorderRadius.circular(100), // Pill shape matching reference
+            borderRadius: BorderRadius.circular(100),
             border: Border.all(
               color: const Color(0xFF334155).withOpacity(0.5),
               width: 1,
             ),
           ),
-          child: Row(
+          child: Table(
+            columnWidths: const {
+              0: FixedColumnWidth(28), // Icon width
+              1: FlexColumnWidth(1), // Project Name fills available space
+              2: IntrinsicColumnWidth(), // Badge takes ONLY required text width
+              3: FixedColumnWidth(34), // Score locks into neat aligned column
+            },
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
             children: [
-              Icon(
-                statusIcon,
-                color: badgeColor,
-                size: 22,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  projectName,
-                  style: GoogleFonts.jetBrainsMono(
-                    color: const Color(0xFFF8FAFC),
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+              TableRow(
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Icon(statusIcon, color: badgeColor, size: 20),
                   ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                  color: badgeBg,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  badgeText,
-                  style: GoogleFonts.inter(
-                    color: badgeColor,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: Text(
+                      projectName,
+                      style: GoogleFonts.jetBrainsMono(
+                        color: const Color(0xFFF8FAFC),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              SizedBox(
-                width: 32,
-                child: Text(
-                  finalMark != null ? '$finalMark' : '-',
-                  textAlign: TextAlign.right,
-                  style: GoogleFonts.jetBrainsMono(
-                    color: const Color(0xFFF8FAFC),
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: badgeBg,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        badgeText,
+                        maxLines: 1,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.inter(
+                          color: badgeColor,
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                  Text(
+                    finalMark != null ? '$finalMark' : '-',
+                    textAlign: TextAlign.right,
+                    style: GoogleFonts.jetBrainsMono(
+                      color: const Color(0xFFF8FAFC),
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

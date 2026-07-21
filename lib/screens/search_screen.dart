@@ -17,7 +17,7 @@ class _SearchPageState extends State<SearchPage> {
   String _login = '';
   List<String> recentSearches = [];
   User? userData;
-  bool _isLoading = false; // Prevents spam clicks and displays feedback
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -103,59 +103,65 @@ class _SearchPageState extends State<SearchPage> {
         behavior: SnackBarBehavior.floating,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
         padding: EdgeInsets.zero,
-        content: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1E1420),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: const Color(0xFFE0777A).withOpacity(0.4),
-              width: 1,
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        content: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF1E1420),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: const Color(0xFFE0777A).withOpacity(0.4),
+                  width: 1,
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF4A2226),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.person_off_outlined,
+                      color: Color(0xFFE0777A),
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          title,
+                          style: GoogleFonts.inter(
+                            color: const Color(0xFFF8FAFC),
+                            fontSize: 17,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          message,
+                          style: GoogleFonts.inter(
+                            color: const Color(0xFF94A3B8),
+                            fontSize: 14,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: const BoxDecoration(
-                  color: const Color(0xFF4A2226),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.person_off_outlined,
-                  color: Color(0xFFE0777A),
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: GoogleFonts.inter(
-                        color: const Color(0xFFF8FAFC),
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      message,
-                      style: GoogleFonts.inter(
-                        color: const Color(0xFF94A3B8),
-                        fontSize: 14,
-                        height: 1.4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
           ),
         ),
       ),
@@ -175,12 +181,14 @@ class _SearchPageState extends State<SearchPage> {
               fit: BoxFit.contain,
               height: 50,
             ),
-            Text(
-              'Swifty Companion',
-              style: GoogleFonts.inter(
-                color: const Color(0xFF48DADC),
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
+            Expanded(
+              child: Text(
+                'Swifty Companion',
+                style: GoogleFonts.inter(
+                  color: const Color(0xFF48DADC),
+                  fontSize: 19,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ],
@@ -225,14 +233,13 @@ class _SearchPageState extends State<SearchPage> {
                         ),
                       ),
                     ),
-                    // Crisp focus outer ring (focus-within equivalent)
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(100),
                         boxShadow: _focusNode.hasFocus
                             ? [
                                 const BoxShadow(
-                                  color: Color(0x2600BABC), // 15% opacity ring
+                                  color: Color(0x2600BABC),
                                   blurRadius: 0,
                                   spreadRadius: 3,
                                   offset: Offset.zero,
@@ -243,18 +250,19 @@ class _SearchPageState extends State<SearchPage> {
                       child: TextField(
                         focusNode: _focusNode,
                         controller: _searchController,
-                        style: GoogleFonts.inter(color: const Color(0xFFF8FAFC)),
+                        style:
+                            GoogleFonts.inter(color: const Color(0xFFF8FAFC)),
                         cursorColor: const Color(0xFF48DADC),
                         decoration: InputDecoration(
                           hintText: "Enter login…",
                           hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
                           fillColor: const Color(0xFF1E293B),
                           filled: true,
-                          prefixIcon:
-                              const Icon(Icons.search, color: Color(0xFF94A3B8)),
+                          prefixIcon: const Icon(Icons.search,
+                              color: Color(0xFF94A3B8)),
                           enabledBorder: OutlineInputBorder(
-                            borderSide:
-                                const BorderSide(color: Colors.grey, width: 0.1),
+                            borderSide: const BorderSide(
+                                color: Colors.grey, width: 0.1),
                             borderRadius: BorderRadius.circular(100),
                           ),
                           focusedBorder: OutlineInputBorder(
@@ -287,7 +295,8 @@ class _SearchPageState extends State<SearchPage> {
                         ],
                       ),
                       child: ElevatedButton(
-                        onPressed: _isLoading ? null : () => _searchUser(_login),
+                        onPressed:
+                            _isLoading ? null : () => _searchUser(_login),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF00BABC),
                           foregroundColor: Colors.black,
@@ -359,7 +368,8 @@ class _SearchPageState extends State<SearchPage> {
                                 decoration: BoxDecoration(
                                   color: const Color(0xFF1E293B),
                                   border: Border.all(
-                                    color: const Color(0xFF94A3B8).withOpacity(0.4),
+                                    color: const Color(0xFF94A3B8)
+                                        .withOpacity(0.4),
                                     width: 0.5,
                                   ),
                                   borderRadius: BorderRadius.circular(28),

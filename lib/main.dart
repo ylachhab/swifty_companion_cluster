@@ -16,14 +16,6 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Swifty Companion',
-      // Copy and paste this line below to fix mouse dragging on emulators:
-      scrollBehavior: const MaterialScrollBehavior().copyWith(
-        dragDevices: {
-          PointerDeviceKind.touch,
-          PointerDeviceKind
-              .mouse, // Allows click-and-drag scrolling with your mouse
-        },
-      ),
       home: const SearchPage(),
     );
   }

@@ -13,7 +13,7 @@ Future<String> getValidToken() async {
   if (token != null && expiryDate != null) {
     final expiry = DateTime.parse(expiryDate);
     if (DateTime.now().isBefore(expiry)) {
-      return token; // still valid, reuse it
+      return token;
     }
   }
 
@@ -22,7 +22,6 @@ Future<String> getValidToken() async {
 }
 
 Future<String> fetchNewToken() async {
-  print('Requesting new token...');
   final response = await http.post(
     Uri.parse('https://api.intra.42.fr/oauth/token'),
     headers: {'Content-Type': 'application/x-www-form-urlencoded'},
@@ -60,7 +59,6 @@ Future<User?> fetchUser(String login, String token) async {
       final data = jsonDecode(response.body);
       return User.fromJson(data);
     } else {
-      print('Error ${response.statusCode}: ${response.body}');
       return null;
     }
   } catch (e) {
