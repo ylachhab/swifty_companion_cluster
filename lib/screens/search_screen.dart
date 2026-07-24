@@ -54,41 +54,57 @@ class _SearchPageState extends State<SearchPage> {
     setState(() {
       _isLoading = true;
     });
-
     login = login.trim().toLowerCase();
-    final token = await getValidToken();
-    final data = await fetchUser(login, token);
+    
+    try {
 
-    // Safety check: Don't update state or push screens if the widget was unmounted
-    if (!mounted) return;
+      final token = await getValidToken();
+      final data = await fetchUser(login, token);
 
-    setState(() {
-      _isLoading = false;
-    });
+      // Safety check: Don't update state or push screens if the widget was unmounted
+      if (!mounted) return;
 
-    if (data == null) {
+      setState(() {
+        _isLoading = false;
+      });
+
+      if (data == null) {
+        showErrorToast(
+          context,
+          title: 'User not found',
+          message:
+              "We couldn't find a 42 student with that login. Check the spelling and try again.",
+        );
+        return;
+      }
+      setState(() {
+        recentSearches.remove(login);
+        recentSearches.insert(0, login);
+      });
+
+      _searchController.clear();
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ProfileScreen(user: data),
+      ),
+    );
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+      });
+
       showErrorToast(
         context,
-        title: 'User not found',
-        message:
-            "We couldn't find a 42 student with that login. Check the spelling and try again.",
+        title: 'Error',
+        message: 'An error occurred while searching for the user.',
       );
       return;
     }
 
-    setState(() {
-      recentSearches.remove(login);
-      recentSearches.insert(0, login);
-    });
-
-    _searchController.clear();
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => ProfileScreen(user: data),
-      ),
-    );
   }
 
   void showErrorToast(

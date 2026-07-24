@@ -48,20 +48,18 @@ Future<String> fetchNewToken() async {
 }
 
 Future<User?> fetchUser(String login, String token) async {
-  try {
-    final response = await http.get(
-      Uri.parse('https://api.intra.42.fr/v2/users/$login'),
-      headers: {'Authorization': 'Bearer $token'},
-    );
+  final response = await http.get(
+    Uri.parse('https://api.intra.42.fr/v2/users/$login'),
+    headers: {'Authorization': 'Bearer $token'},
+  );
 
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      return User.fromJson(data);
-    } else {
-      return null;
-    }
-  } catch (e) {
-    print('Exception: $e');
+  if (response.statusCode == 200) {
+    final data = jsonDecode(response.body);
+    return User.fromJson(data);
+  } else if(response.statusCode == 404) {
     return null;
+  } else {
+    throw Exception(
+        'Failed to fetch user: ${response.statusCode} ${response.body}');
   }
 }
