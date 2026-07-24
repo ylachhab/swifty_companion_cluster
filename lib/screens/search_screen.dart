@@ -114,7 +114,7 @@ class _SearchPageState extends State<SearchPage> {
                 color: const Color(0xFF1E1420),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: const Color(0xFFE0777A).withOpacity(0.4),
+                  color: const Color(0xFFE0777A).withValues(alpha: 0.4),
                   width: 1,
                 ),
               ),
@@ -287,7 +287,7 @@ class _SearchPageState extends State<SearchPage> {
                         borderRadius: BorderRadius.circular(100),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF00BABC).withOpacity(0.4),
+                            color: const Color(0xFF00BABC).withValues(alpha: 0.4),
                             blurRadius: 10,
                             spreadRadius: 1,
                             offset: const Offset(0, 3),
@@ -301,7 +301,7 @@ class _SearchPageState extends State<SearchPage> {
                           backgroundColor: const Color(0xFF00BABC),
                           foregroundColor: Colors.black,
                           disabledBackgroundColor:
-                              const Color(0xFF00BABC).withOpacity(0.6),
+                              const Color(0xFF00BABC).withValues(alpha: 0.6),
                           padding: const EdgeInsets.symmetric(vertical: 16),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(100),
@@ -369,7 +369,7 @@ class _SearchPageState extends State<SearchPage> {
                                   color: const Color(0xFF1E293B),
                                   border: Border.all(
                                     color: const Color(0xFF94A3B8)
-                                        .withOpacity(0.4),
+                                        .withValues(alpha: 0.4),
                                     width: 0.5,
                                   ),
                                   borderRadius: BorderRadius.circular(28),

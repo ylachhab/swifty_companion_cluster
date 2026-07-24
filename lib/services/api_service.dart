@@ -17,7 +17,6 @@ Future<String> getValidToken() async {
     }
   }
 
-  // No valid cached token, request a new one
   return await fetchNewToken();
 }
 

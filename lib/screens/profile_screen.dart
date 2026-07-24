@@ -76,7 +76,7 @@ class ProfileScreen extends StatelessWidget {
                               boxShadow: [
                                 BoxShadow(
                                   color:
-                                      const Color(0xFF00BABC).withOpacity(0.4),
+                                      const Color(0xFF00BABC).withValues(alpha: 0.4),
                                   blurRadius: 20,
                                   spreadRadius: 2,
                                 )
@@ -124,9 +124,9 @@ class ProfileScreen extends StatelessWidget {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: statusColor.withOpacity(0.1),
+                              color: statusColor.withValues(alpha: 0.1),
                               border: Border.all(
-                                color: statusColor.withOpacity(0.3),
+                                color: statusColor.withValues(alpha: 0.3),
                                 width: 1,
                               ),
                               borderRadius: BorderRadius.circular(20),
@@ -277,7 +277,7 @@ class ProfileScreen extends StatelessWidget {
           color: const Color(0xFF1E293B),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: const Color(0xFF334155).withOpacity(0.5),
+            color: const Color(0xFF334155).withValues(alpha: 0.5),
             width: 1,
           ),
         ),
@@ -308,7 +308,7 @@ class ProfileScreen extends StatelessWidget {
         color: const Color(0xFF1E293B),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: const Color(0xFF334155).withOpacity(0.5),
+          color: const Color(0xFF334155).withValues(alpha: 0.5),
           width: 1,
         ),
       ),
@@ -393,7 +393,7 @@ class ProfileScreen extends StatelessWidget {
           color: const Color(0xFF1E293B),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: const Color(0xFF334155).withOpacity(0.5),
+            color: const Color(0xFF334155).withValues(alpha: 0.5),
             width: 1,
           ),
         ),
@@ -425,17 +425,17 @@ class ProfileScreen extends StatelessWidget {
         if (isValidated == true) {
           badgeText = 'Passed';
           badgeColor = const Color(0xFF34D399);
-          badgeBg = const Color(0xFF059669).withOpacity(0.18);
+          badgeBg = const Color(0xFF059669).withValues(alpha: 0.18);
           statusIcon = Icons.check_circle_outline_rounded;
         } else if (isValidated == false) {
           badgeText = 'Failed';
           badgeColor = const Color(0xFFF87171);
-          badgeBg = const Color(0xFFDC2626).withOpacity(0.18);
+          badgeBg = const Color(0xFFDC2626).withValues(alpha: 0.18);
           statusIcon = Icons.highlight_off_rounded;
         } else {
           badgeText = status.isNotEmpty ? status : 'In Progress';
           badgeColor = const Color(0xFFF59E0B);
-          badgeBg = const Color(0xFFD97706).withOpacity(0.18);
+          badgeBg = const Color(0xFFD97706).withValues(alpha: 0.18);
           statusIcon = Icons.hourglass_empty_rounded;
         }
 
@@ -446,7 +446,7 @@ class ProfileScreen extends StatelessWidget {
             color: const Color(0xFF1E293B),
             borderRadius: BorderRadius.circular(100),
             border: Border.all(
-              color: const Color(0xFF334155).withOpacity(0.5),
+              color: const Color(0xFF334155).withValues(alpha: 0.5),
               width: 1,
             ),
           ),
@@ -531,7 +531,7 @@ class ProfileScreen extends StatelessWidget {
         color: const Color(0xFF1E293B),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: const Color(0xFF334155).withOpacity(0.5),
+          color: const Color(0xFF334155).withValues(alpha: 0.5),
           width: 1,
         ),
       ),
@@ -541,7 +541,7 @@ class ProfileScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFF00BABC).withOpacity(0.1),
+              color: const Color(0xFF00BABC).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(50),
             ),
             child: Icon(icon, color: const Color(0xFF48DADC), size: 20),
@@ -583,7 +583,7 @@ class ProfileScreen extends StatelessWidget {
         color: const Color(0xFF1E293B),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: const Color(0xFF334155).withOpacity(0.5),
+          color: const Color(0xFF334155).withValues(alpha: 0.5),
           width: 1,
         ),
       ),
