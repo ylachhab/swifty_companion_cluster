@@ -1,16 +1,33 @@
-# swifty_companion_cluster
+# Swifty Companion
 
-A new Flutter project.
+A Flutter client for looking up 42 Network profiles. The search screen
+looks up a login and opens a profile built from the API response.
 
-## Getting Started
+## Data flow
 
-This project is a starting point for a Flutter application.
+The app loads its configuration through `flutter_dotenv` and starts on the
+search screen. The API service handles OAuth access and HTTP requests.
+The profile screen displays fields from the Dart user model. The project
+uses Flutter secure storage for cached authorization data.
 
-A few resources to get you started if this is your first Flutter project:
+## Run locally
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Install Flutter with a Dart version matching [pubspec.yaml](pubspec.yaml)
+and use an emulator or device you control. Copy the existing template
+file, including its current spelling, if there is no local `.env`:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+cp -n .env.exemple .env
+flutter pub get
+flutter devices
+flutter run -d <device-id>
+```
+
+Fill in the local configuration using an authorized test integration
+before starting Flutter. Because this checkout loads configuration as a
+Flutter asset, use it only in a controlled development build. Keep
+credentials out of Git and out of any distributed binary.
+
+To try the lookup, enter the login of an account you have permission to
+use for testing. Check the result screen, then try a test login that
+does not exist to exercise the empty or error state.
